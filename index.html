@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Tiếng Nga Cơ Bản - Trường CĐKT Hải Quân</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #eaeaea;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #e94560;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: #e94560;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .exam-selector {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .exam-selector h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .exam-btn {
+            background: linear-gradient(145deg, #0f3460, #16213e);
+            border: 2px solid #e94560;
+            color: #eaeaea;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-btn:hover {
+            background: #e94560;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .exam-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .exam-btn:hover::before {
+            left: 100%;
+        }
+
+        .exam-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .exam-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e94560;
+        }
+
+        .exam-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+
+        .timer {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: 600;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 2px solid #ffd700;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid #e94560;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #e94560;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '▸';
+            color: #ffd700;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .question-number {
+            color: #e94560;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .option:hover {
+            background: rgba(233, 69, 96, 0.1);
+            border-color: #e94560;
+        }
+
+        .option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #e94560;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #eaeaea;
+        }
+
+        .option.selected {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+        }
+
+        .matching-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .matching-column {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .matching-column h4 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .matching-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .matching-item:hover {
+            border-color: #e94560;
+        }
+
+        .matching-item.selected {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+        }
+
+        .matching-select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            color: #eaeaea;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            color: #eaeaea;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .text-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+        }
+
+        .word-order {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .word {
+            padding: 10px 15px;
+            background: rgba(233, 69, 96, 0.2);
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            cursor: move;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .word:hover {
+            background: #e94560;
+            transform: scale(1.05);
+        }
+
+        .word.dragging {
+            opacity: 0.5;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 40px auto;
+            padding: 20px 40px;
+            background: linear-gradient(145deg, #e94560, #c23a51);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.6);
+        }
+
+        .results {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #e94560;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#e94560 var(--score-deg), rgba(255, 255, 255, 0.1) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e94560;
+        }
+
+        .answer-review {
+            margin-top: 30px;
+        }
+
+        .review-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-item.correct {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+        }
+
+        .review-item.incorrect {
+            background: rgba(233, 69, 96, 0.1);
+            border: 2px solid #e94560;
+        }
+
+        .correct-answer {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .user-answer {
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid #e94560;
+            color: #e94560;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #e94560;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .matching-section {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .cyrillic {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        .passage {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid #ffd700;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Đề Thi Tiếng Nga Cơ Bản</h1>
+            <p>Trường Cao đẳng Kỹ thuật Hải Quân - Khoa Khoa học Cơ bản</p>
+            <p>Thời gian làm bài: 60 phút</p>
+        </header>
+
+        <div class="exam-selector" id="examSelector">
+            <h2>📚 Chọn Đề Thi</h2>
+            <div class="exam-grid" id="examGrid"></div>
+        </div>
+
+        <div class="exam-container" id="examContainer">
+            <div class="exam-header">
+                <h2 id="examTitle">Đề Số 01</h2>
+                <div class="timer" id="timer">⏱️ 60:00</div>
+            </div>
+
+            <div id="examContent"></div>
+
+            <button class="submit-btn" onclick="submitExam()">Nộp Bài</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-text" id="scoreText">0/100</div>
+                </div>
+                <h2>Kết Quả Bài Thi</h2>
+                <p id="scoreMessage"></p>
+            </div>
+
+            <div class="answer-review" id="answerReview"></div>
+
+            <button class="back-btn" onclick="backToMenu()">← Quay Lại Chọn Đề</button>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu 20 đề thi
+        const examsData = {
+            1: {
+                title: "Đề Số 01",
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (ứng với A, Б, В, Г) để hoàn thành những câu sau (40 điểm)",
+                        questions: [
+                            { num: 1, text: "Это _______ командир.", options: ["А. новая", "Б. новые", "В. новый", "Г. новое"], answer: "В" },
+                            { num: 2, text: "Сейчас сестра и её дочь _______ книгу.", options: ["А. читает", "Б. читают", "В. читаем", "Г. читаю"], answer: "Б" },
+                            { num: 3, text: "Где она работает ? - _______.", options: ["А. Hа заводе", "Б. На завод", "В. Из завода", "Г. B заводе"], answer: "А" },
+                            { num: 4, text: "Нина _______ Антон смотрят телевизор.", options: ["А. в", "Б. но", "В. на", "Г. и"], answer: "Г" },
+                            { num: 5, text: "Давайте познакомимся! _______ зовут Виктор.", options: ["А. Он", "Б. Я", "В. Меня", "Г. Мне"], answer: "В" },
+                            { num: 6, text: "_______ учитель здесь.", options: ["А. Моя", "Б. Мой", "В. Моё", "Г. Мои"], answer: "Б" },
+                            { num: 7, text: "Это я и Иван Иванович. Сейчас _______ в классе.", options: ["А. мы", "Б. нас", "В. нам", "Г. наш"], answer: "А" },
+                            { num: 8, text: "Сейчас он и семья живут _______ Москве .", options: ["А. на", "Б. в", "В. и", "Г. или"], answer: "Б" },
+                            { num: 9, text: "_______ это учительница? - Это наша учительница.", options: ["А. Чей", "Б. Чьи", "В. Чьё", "Г. Чья"], answer: "Г" },
+                            { num: 10, text: "Сколько сейчас времени? - Сейчас _______ часов.", options: ["А. 4", "Б. 8", "В. 1", "Г. 3"], answer: "В" },
+                            { num: 11, text: "_______ твой брат часто работает? - Утром.", options: ["А. Где", "Б. Что", "В. Когда", "Г. Как"], answer: "В" },
+                            { num: 12, text: "Его жена идёт _______.", options: ["А. дым", "Б. дом", "В. домой", "Г. дома"], answer: "В" },
+                            { num: 13, text: "Раньше моя дочь _______ здесь.", options: ["А. жила", "Б. жили", "В. жило", "Г. жил"], answer: "А" },
+                            { num: 14, text: "Он учил _______ в училище.", options: ["А. русского языка", "Б. по -- русский", "В. русский язык", "Г. по -- русски"], answer: "Г" },
+                            { num: 15, text: "Сейчас _______ работают на факультете.", options: ["А. Анна", "Б. Иван и Анна", "В. Иван", "Г. Иван и я"], answer: "Б" },
+                            { num: 16, text: "Я люблю _______ газету.", options: ["А. читать", "Б. читаю", "В. читал", "Г. читает"], answer: "А" },
+                            { num: 17, text: "_______ книга на столе.", options: ["А. Новый", "Б. Новая", "В. Новое", "Г. Новые"], answer: "Б" },
+                            { num: 18, text: "Сейчас 7 _______.", options: ["А. часов", "Б. часа", "В. часы", "Г. час"], answer: "Г" },
+                            { num: 19, text: "Вчера Иван и Миша _______ в школе.", options: ["А. был", "Б. была", "В. было", "Г. были"], answer: "Г" },
+                            { num: 20, text: "_______ ecть русский словарь.", options: ["А. Я", "Б. Мне", "В. У меня", "Г. Мой"], answer: "В" }
+                        ]
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: [
+                            { num: 21, colA: "Как Виктор читает по -- английски?", colB: ["а. Он учит русский язык.", "б. Я иду в магазин.", "в. Меня зовут Анон.", "г. Очень хорошо.", "д. Это курсанты."], answer: "г" },
+                            { num: 22, colA: "Привет, меня зовут Наталия. А тебя?", colB: ["а. Он учит русский язык.", "б. Я иду в магазин.", "в. Меня зовут Анон.", "г. Очень хорошо.", "д. Это курсанты."], answer: "в" },
+                            { num: 23, colA: "Что Иван делает каждый день?", colB: ["а. Он учит русский язык.", "б. Я иду в магазин.", "в. Меня зовут Анон.", "г. Очень хорошо.", "д. Это курсанты."], answer: "а" },
+                            { num: 24, colA: "Скажите, пожалуйста, кто это?", colB: ["а. Он учит русский язык.", "б. Я иду в магазин.", "в. Меня зовут Анон.", "г. Очень хорошо.", "д. Это курсанты."], answer: "д" },
+                            { num: 25, colA: "Привет, Иван! Куда ты идёшь?", colB: ["а. Он учит русский язык.", "б. Я иду в магазин.", "в. Меня зовут Анон.", "г. Очень хорошо.", "д. Это курсанты."], answer: "б" }
+                        ]
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: [
+                            { num: 26, text: "Наши друзья слушали [музыку].", answer: "Что ваши друзья слушали?" },
+                            { num: 27, text: "[У меня] есть новый урок.", answer: "У кого есть новый урок?" },
+                            { num: 28, text: "Мои родители живут [в деревне].", answer: "Где твои родители живут?" },
+                            { num: 29, text: "Мы [нехорошо] говорим по -- русски.", answer: "Как вы говорите по -- русски?" },
+                            { num: 30, text: "[Старые] книги в столе.", answer: "Какие книги в столе?" },
+                            { num: 31, text: "Это [дом № 4].", answer: "Что это?" },
+                            { num: 32, text: "Папа и мама [дома.]", answer: "Где папа и мама?" },
+                            { num: 33, text: "Анна едет домой [на метро].", answer: "На чём Анна едет домой?" },
+                            { num: 34, text: "Моя сестра читает [газету].", answer: "Что твоя сестра читает?" },
+                            { num: 35, text: "Сейчас [10 сасов].", answer: "Сколько сейчас времени?" }
+                        ]
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: "Василий Николаевич и Иван Иваннович живут и работают в Москве. Это дом № 5. Василий Николаевич и Иван Иваннович живут здесь. В квартире № 3 живут Василий Николаевич и его семья: жена, сын и дочь. Василий Николаевич сейчас уже не работает. Он на пенсии. А это его жена. Её зовут Татя, она работает в библиотеке. Их дочь Зина физик. Она работает на заводе. Его сын Олег футболист.",
+                        questions: [
+                            { num: 36, text: "Где Иван Иваннович работает?", answer: "Иван Иваннович работает в Москве." },
+                            { num: 37, text: "Василий Николаевич и его семья живут в квартире № пять?", answer: "Нет, Василий Николаевич и его семья живут в квартире № три." },
+                            { num: 38, text: "Где его жена работает? И как её зовут?", answer: "Его жена работает в библиотеке. Её зовут Татя." },
+                            { num: 39, text: "Олег любит играть в футбол?", answer: "Да, Олег любит играть в футбол." },
+                            { num: 40, text: "Где Зина работает?", answer: "Зина работает на заводе." }
+                        ]
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: [
+                            { num: 41, words: ["я", "Москва", "Иван", "раньше", "жить", "и", "в"], answer: "Раньше я и Иван жили в Москве." },
+                            { num: 42, words: ["они", "магазин", "идти", "вчера утром", "в"], answer: "Вчера утром они шли в магазин." },
+                            { num: 43, words: ["семь", "мой", "завтракать", "послезавтра", "в", "час", "папа"], answer: "Послезавтра мой папа будет завтракать в семь часов." },
+                            { num: 44, words: ["я", "спорт", "смотреть", "не любить"], answer: "Я не люблю смотреть спорт." },
+                            { num: 45, words: ["инженеры", "завтра", "корабль", "работать", "на"], answer: "Завтра инженеры будут работать на корабле." }
+                        ]
+                    }
+                }
+            },
+            2: {
+                title: "Đề Số 02",
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (40 điểm)",
+                        questions: [
+                            { num: 1, text: "Антон _______ говорит по -- французски.", options: ["А. хорошая", "Б. хорошо", "В. хороший", "Г. хорошее"], answer: "Б" },
+                            { num: 2, text: "_______ играет в теннис.", options: ["А. Она", "Б. Я", "В. Они", "Г. Мы"], answer: "А" },
+                            { num: 3, text: "Что ты делаешь? _ Я _______.", options: ["А. читаем", "Б. читает", "В. читают", "Г. читаю"], answer: "Г" },
+                            { num: 4, text: "Это _______ фильм.", options: ["А. новая", "Б. новый", "В. новое", "Г. новые"], answer: "Б" },
+                            { num: 5, text: "Сейчас сестра _______ в Новосибирске.", options: ["А. работать", "Б. работали", "В. работает", "Г. работал"], answer: "В" },
+                            { num: 6, text: "Это _______ машина.", options: ["А. старые", "Б. старое", "В. старый", "Г. старая"], answer: "Г" },
+                            { num: 7, text: "Мой дедушка _______.", options: ["А. дома", "Б. дом", "В. книга", "Г. магазин"], answer: "А" },
+                            { num: 8, text: "Я _______ фильм.", options: ["А. смотреть", "Б. смотрю", "В. смотрит", "Г. смотрят"], answer: "Б" },
+                            { num: 9, text: "Я говорю_______ , я русский.", options: ["А. по-русски", "Б. русский язык", "В. русского языка", "Г. русский"], answer: "А" },
+                            { num: 10, text: "_______ зовут Иван.", options: ["А. Меня", "Б. Я", "В. Мне", "Г. У меня"], answer: "А" },
+                            { num: 11, text: "Вчера наш учитель _______ в классе.", options: ["А. была", "Б. было", "В. были", "Г. был"], answer: "Г" },
+                            { num: 12, text: "Это Иван и Андрей. Cейчас _______ в театре.", options: ["А. им", "Б. их", "В. они", "Г. у них"], answer: "В" },
+                            { num: 13, text: "Сейчас 10 часов _______ минут.", options: ["А. 4", "Б. 21", "В. 15", "Г. 34"], answer: "В" },
+                            { num: 14, text: "Он _______ в футбол.", options: ["А. играет", "Б. читать", "В. есть", "Г. пить"], answer: "А" },
+                            { num: 15, text: "_______ они были в Москве.", options: ["А. Завтра", "Б. Раньше", "В. Сейчас", "Г. А и В"], answer: "Б" },
+                            { num: 16, text: "Мне только 4 _______.", options: ["А. год", "Б. лет", "В. года", "Г. А и Б"], answer: "В" },
+                            { num: 17, text: "Это моя _______ .", options: ["А. директор", "Б. семья", "В. класс", "Г. родители"], answer: "Б" },
+                            { num: 18, text: "Это _______ книга.", options: ["А. наша", "Б. наш", "В. наше", "Г. наши"], answer: "А" },
+                            { num: 19, text: "_______ комната справа?", options: ["А. Какой", "Б. Какая", "В. Какое", "Г. Какие"], answer: "Б" },
+                            { num: 20, text: "Вчера днём я _______ телевизор.", options: ["А. смотрют", "Б. смотрит", "В. смотрим", "Г. смотрел"], answer: "Г" }
+                        ]
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: [
+                            { num: 21, colA: "Вы знаете, где находится ресторан \" Европа \"?", colB: ["а. Новый портфель.", "б. Он находится на улице \"Горький\".", "в. Он смотрит телевизор или читает книгу.", "г. Нет, он едет на метро.", "д. О, я в баре."], answer: "б" },
+                            { num: 22, colA: "Что твой брат делает в свободное время?", colB: ["а. Новый портфель.", "б. Он находится на улице \"Горький\".", "в. Он смотрит телевизор или читает книгу.", "г. Нет, он едет на метро.", "д. О, я в баре."], answer: "в" },
+                            { num: 23, colA: "Где сейчас ты?", colB: ["а. Новый портфель.", "б. Он находится на улице \"Горький\".", "в. Он смотрит телевизор или читает книгу.", "г. Нет, он едет на метро.", "д. О, я в баре."], answer: "д" },
+                            { num: 24, colA: "Что на столе?", colB: ["а. Новый портфель.", "б. Он находится на улице \"Горький\".", "в. Он смотрит телевизор или читает книгу.", "г. Нет, он едет на метро.", "д. О, я в баре."], answer: "а" },
+                            { num: 25, colA: "Игорь часто едет в фирму на мотоцикле?", colB: ["а. Новый портфель.", "б. Он находится на улице \"Горький\".", "в. Он смотрит телевизор или читает книгу.", "г. Нет, он едет на метро.", "д. О, я в баре."], answer: "г" }
+                        ]
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: [
+                            { num: 26, text: "Они смотрят [телевизор].", answer: "Что они смотрят?" },
+                            { num: 27, text: "[У него] есть газеты.", answer: "У кого есть газеты?" },
+                            { num: 28, text: "[Большая] больница находится в городе.", answer: "Какая больница находится в городе?" },
+                            { num: 29, text: "Ему [24 года].", answer: "Сколько ему лет?" },
+                            { num: 30, text: "Моя мать [учительница]", answer: "Кто твоя мать?" },
+                            { num: 31, text: "Виктор едет [на такси].", answer: "На чём Виктор едет?" },
+                            { num: 32, text: "Мой друг [плохо] говорит по -- английски.", answer: "Как твой друг говорит по -- английски?" },
+                            { num: 33, text: "Мы живём [в квартире № 2].", answer: "Где вы живёте?" },
+                            { num: 34, text: "Сейчас [они] в магазине.", answer: "Кто сейчас в магазине?" },
+                            { num: 35, text: "[Борис] любит [музыку.]", answer: "Что [Борис](http://www.kakzovut.ru/names/boris.html) любит?" }
+                        ]
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: "Привет, меня зовут Наталия. Это моя семья. Это моя мама, её зовут Элизабет, она домохозяйка. Это мой папа. Его зовут Кирк. Он финансист. Он тоже не работает. Он пенсионер. Мои родители смотрят телевизор дома всё время. Это моя сестра Кира и её друг Мартин. Они студенты, не работают. Я думаю, что они только любят слушать музыку. Это мои дядя и тётя. Они тоже не работают! Они говорят, что работать --- это плохо для психики. Они всегда отдыхают на море.",
+                        questions: [
+                            { num: 36, text: "Кто Элизабет?", answer: "Элизабет домохозяйка." },
+                            { num: 37, text: "Кирк ещё работает?", answer: "Нет, Кирк не работает." },
+                            { num: 38, text: "Что Кирк и Элизабет делают дома?", answer: "Кирк и Элизабет смотрят телевизор дома." },
+                            { num: 39, text: "Мартин работает или учится?", answer: "Мартин учится." },
+                            { num: 40, text: "Что дядя и тётя всегда делают на море?", answer: "Дядя и тётя всегда отдыхают на море." }
+                        ]
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: [
+                            { num: 41, words: ["твой", "когда", "отец", "завод", "работать", "всегда", "на"], answer: "Когда твой отец всегда работает на заводе?" },
+                            { num: 42, words: ["На", "вчера", "идти", "мама", "почта"], answer: "Вчера мама шла на почту." },
+                            { num: 43, words: ["извините", "понимать", "я", "не", "по -- русски"], answer: "Извините, я не понимаю по -- русски." },
+                            { num: 44, words: ["гулять", "сегодня", "лес", "моя группа", "в"], answer: "Сегодня моя группа гуляет в лесу." },
+                            { num: 45, words: ["мотоцикл", "он", "часто", "ехать", "дом", "на"], answer: "Он часто едет на мотоцикле домой." }
+                        ]
+                    }
+                }
+            },
+            3: {
+                title: "Đề Số 03",
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (40 điểm)",
+                        questions: [
+                            { num: 1, text: "_______вас зовут?", options: ["А. Как", "Б. Что", "В. Когда", "Г. Где"], answer: "А" },
+                            { num: 2, text: "Это Нина и Иван Иванович. Сейчас _______там.", options: ["А. он", "Б. она", "В. они", "Г. мы"], answer: "В" },
+                            { num: 3, text: "_______это девушка?", options: ["А. Какой", "Б. Какая", "В. Какое", "Г. Какие"], answer: "Б" },
+                            { num: 4, text: "_______ есть газета.", options: ["А. моя", "Б. я", "В. меня", "Г. у меня"], answer: "Г" },
+                            { num: 5, text: "Моя сестра врач, она работает в _______.", options: ["А. я", "Б. больнице", "В. он", "Г. мой"], answer: "Б" },
+                            { num: 6, text: "Мне 18 _______.", options: ["А. год", "Б. лет", "В. года", "Г. А и Б"], answer: "Б" },
+                            { num: 7, text: "Мы работаем _______ заводе.", options: ["А. на", "Б. в", "В. и", "Г. а"], answer: "А" },
+                            { num: 8, text: "Это _______ папа.", options: ["А. моя", "Б. моё", "В. мой", "Г. мои"], answer: "В" },
+                            { num: 9, text: "Виктор играет _______ футбол.", options: ["А. в", "Б. и", "В. на", "Г. от"], answer: "А" },
+                            { num: 10, text: "В классе _______ курсанты хорошо говорят по-русски.", options: ["А. вьетнамской", "Б. вьетнамская", "В. вьетнамское", "Г. вьетнамские"], answer: "Г" },
+                            { num: 11, text: "_______ сейчас он едет? - В институт.", options: ["А. Где", "Б. Куда", "В. Как", "Г. Что"], answer: "Б" },
+                            { num: 12, text: "Вчера мы _______ на корабле.", options: ["А. будут", "Б. были", "В. будем", "Г. быть"], answer: "Б" },
+                            { num: 13, text: "_______ это книга? _ Это наша книга.", options: ["А. Чей", "Б. Чьи", "В. Чьё", "Г. Чья"], answer: "Г" },
+                            { num: 14, text: "Наташа, что ты _______ вчера вечером?", options: ["А. делают", "Б. делает", "В. делала", "Г. делать"], answer: "В" },
+                            { num: 15, text: "Кто это? -- Это _______ .", options: ["А. курсант", "Б. телефон", "В. корабль", "Г. банан"], answer: "А" },
+                            { num: 16, text: "Это _______. Его зовут Максим .", options: ["А. стол", "Б. окно", "В. врач", "Г. дом"], answer: "В" },
+                            { num: 17, text: "Это _______ командир.", options: ["А. ваше", "Б. ваша", "В. ваш", "Г. ваши"], answer: "В" },
+                            { num: 18, text: "_______ Виктор читает по -- английски? - Очень быстро.", options: ["А. Как", "Б. Когда", "В. Кто", "Г. Где"], answer: "А" },
+                            { num: 19, text: "Бабушка часто слушает _______ днём.", options: ["А. стул", "Б. радио", "В. газета", "Г. дом"], answer: "Б" },
+                            { num: 20, text: "Анна едет _______ на метро.", options: ["А. в доме", "Б. дома", "В. дом", "Г. домой"], answer: "Г" }
+                        ]
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: [
+                            { num: 21, colA: "Скажите, сколько сейчас времени?", colB: ["а. Он курсант.", "б. Она едет на поезде.", "в. 10 часов 10 минут.", "г. Да, я знаю. Её зовут Мария.", "д. Я ещё молодая. Мне только 16 лет."], answer: "в" },
+                            { num: 22, colA: "Кто твой друг?", colB: ["а. Он курсант.", "б. Она едет на поезде.", "в. 10 часов 10 минут.", "г. Да, я знаю. Её зовут Мария.", "д. Я ещё молодая. Мне только 16 лет."], answer: "а" },
+                            { num: 23, colA: "На чём бабушка едет домой?", colB: ["а. Он курсант.", "б. Она едет на поезде.", "в. 10 часов 10 минут.", "г. Да, я знаю. Её зовут Мария.", "д. Я ещё молодая. Мне только 16 лет."], answer: "б" },
+                            { num: 24, colA: "Мария, скажи, сколько тебе лет?", colB: ["а. Он курсант.", "б. Она едет на поезде.", "в. 10 часов 10 минут.", "г. Да, я знаю. Её зовут Мария.", "д. Я ещё молодая. Мне только 16 лет."], answer: "д" },
+                            { num: 25, colA: "Ты не знаешь, как её зовут?", colB: ["а. Он курсант.", "б. Она едет на поезде.", "в. 10 часов 10 минут.", "г. Да, я знаю. Её зовут Мария.", "д. Я ещё молодая. Мне только 16 лет."], answer: "г" }
+                        ]
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: [
+                            { num: 26, text: "Они любят [слушать] музыку.", answer: "Что они любят делать?" },
+                            { num: 27, text: "Это [русская] девушка.", answer: "Какая это девушка?" },
+                            { num: 28, text: "У меня есть [младший брат].", answer: "Кто у тебя есть?" },
+                            { num: 29, text: "Моя мама [учителница].", answer: "Кто твоя мама?" },
+                            { num: 30, text: "Это [наш] друг.", answer: "Чей это друг?" },
+                            { num: 31, text: "[Утром] мы часто учимся в школе.", answer: "Когда вы часто учитесь в школе?" },
+                            { num: 32, text: "Сейчас мне [22 года.]", answer: "Сколько сейчас тебе лет?" },
+                            { num: 33, text: "Я [нормально] говорю по -- русски.", answer: "Как ты говоришь по -- русски?" },
+                            { num: 34, text: "Моя семья живёт [в Москве.]", answer: "Где твоя семья живёт?" },
+                            { num: 35, text: "Там [мотоцикл].", answer: "Что там?" }
+                        ]
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: "Моя семья живёт в Москве, на улице Калинина. Мой папа -- инженер. Его зовут Иван Иванович, ему 48 лет. Он работает на заводе \"машина\". Моя мама Татья Ивановна -- преподавательница. Она работает в институте. Мой брат Антон -- солдат. Он живёт и работает в академии. А дедушка и бабушка не работают. Они живут в деревне. Сейчас я не знаю, что они делают. А меня зовут Игорь. Мне 12 лет. Утром я часто в школе.",
+                        questions: [
+                            { num: 36, text: "Где Иван Иванович живёт?", answer: "Иван Иванович живёт в Москве, на улице Калинина." },
+                            { num: 37, text: "Татья работает в школе?", answer: "Нет, Татья работает в институте." },
+                            { num: 38, text: "Кто живёт в академии?", answer: "Антон живёт в академии." },
+                            { num: 39, text: "Игорь учится в институте?", answer: "Нет, Игорь учится в школе." },
+                            { num: 40, text: "Где дедушка и бабушка живут?", answer: "Дедушка и бабушка живут в деревне." }
+                        ]
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: [
+                            { num: 41, words: ["раньше", "жить", "твой", "семья", "где"], answer: "Где твоя семья жила раньше?" },
+                            { num: 42, words: ["смотреть", "сейчас", "мы", "телевизор"], answer: "Сейчас мы смотрим телевизор." },
+                            { num: 43, words: ["крсанты", "рыбы", "есть", "вчера вечером"], answer: "Вчера вечером крсанты ели рыбы." },
+                            { num: 44, words: ["учить", "русский язык", "мы", "завтра утром"], answer: "Завтра утром мы будем учить русский язык." },
+                            { num: 45, words: ["мой", "ехать", "мать", "часто", "в", "дом", "пять", "час"], answer: "Моя мать часто едет домой в пять часов." }
+                        ]
+                    }
+                }
+            },
+            4: {
+                title: "Đề Số 04",
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (40 điểm)",
+                        questions: [
+                            { num: 1, text: "Это _______ папа.", options: ["А. мой", "Б. моя", "В. моё", "Г. мои"], answer: "А" },
+                            { num: 2, text: "Наши друзья  часто _______ в понедельник.", options: ["А. работают", "Б. работал", "В. работать", "Г. работала"], answer: "А" },
+                            { num: 3, text: "Где она? - Она в_______.", options: ["А. школа", "Б. школу", "В. школы", "Г. школе"], answer: "Г" },
+                            { num: 4, text: "Это Нина. _______ смотрит телевизор.", options: ["А. Её", "Б. Ей", "В. У неё", "Г. Она"], answer: "Г" },
+                            { num: 5, text: "_______ зовут Виктор", options: ["А. Ему", "Б. Он", "В. Его", "Г. У него"], answer: "В" },
+                            { num: 6, text: "Сейчас мои _______ работают на фирме.", options: ["А. друзья", "Б. сосед", "В. подруга", "Г. дочь"], answer: "А" },
+                            { num: 7, text: "Это Иван Иванович. Сейчас _______ здесь.", options: ["А. она", "Б. он", "В. они", "Г. оно"], answer: "Б" },
+                            { num: 8, text: "Сейчас я и семья живём _______ деревне.", options: ["А. на", "Б. и", "В. или", "Г. в"], answer: "Г" },
+                            { num: 9, text: "_______ это магазин?", options: ["А. Чей", "Б. Чьи", "В. Чьё", "Г. Чья"], answer: "А" },
+                            { num: 10, text: "Когда передачи начинаются? - В _______ часа.", options: ["А. 11", "Б. 22", "В. 18", "Г. 6"], answer: "Г" },
+                            { num: 11, text: "_______ твой учитель говорит по - английски? _ Очень хорошо.", options: ["А. Как", "Б. Что", "В. Когда", "Г. Какой"], answer: "А" },
+                            { num: 12, text: "Вчера его жена была _______.", options: ["А. парк", "Б. дом", "В. комната", "Г. дома"], answer: "Г" },
+                            { num: 13, text: "Раньше мои родители _______ здесь.", options: ["А. жила", "Б. жили", "В. жило", "Г. жил"], answer: "Б" },
+                            { num: 14, text: "Он учил _______ в училище.", options: ["А. русский языки", "Б. по -- русский", "В. русский язык", "Г. по -- русски"], answer: "В" },
+                            { num: 15, text: "Сейчас _______работает на факультете.", options: ["А. я", "Б. ты", "В. он", "Г. они"], answer: "В" },
+                            { num: 16, text: "Я люблю _______ газету.", options: ["А. читаю", "Б. читать", "В. читал", "Г. читает"], answer: "Б" },
+                            { num: 17, text: "Что моя сестра _______ вчера?", options: ["А. делал", "Б. делали", "В. делала", "Г. делать"], answer: "В" },
+                            { num: 18, text: "Лекция начинается в 8 _______, в среду.", options: ["А. час", "Б. часа", "В. часы", "Г. часов"], answer: "Б" },
+                            { num: 19, text: "Где сейчас матросы? Они _______ .", options: ["А. на корабль", "Б. на корабле", "В. на корабли", "Г. на кораблу"], answer: "Б" },
+                            { num: 20, text: "_______ ecть русские книги.", options: ["А. их", "Б. они", "В. У них", "Г. им"], answer: "В" }
+                        ]
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: [
+                            { num: 21, colA: "Анна! Кто ты?", colB: ["а. Он смотрел телевизор.", "б. В деревне.", "в. Да, есть. Один сын.", "г. Я спортсменка.", "д. В 7 часов, в среду."], answer: "г" },
+                            { num: 22, colA: "Когда лекция начинается?", colB: ["а. Он смотрел телевизор.", "б. В деревне.", "в. Да, есть. Один сын.", "г. Я спортсменка.", "д. В 7 часов, в среду."], answer: "д" },
+                            { num: 23, colA: "У вас есть дети?", colB: ["а. Он смотрел телевизор.", "б. В деревне.", "в. Да, есть. Один сын.", "г. Я спортсменка.", "д. В 7 часов, в среду."], answer: "в" },
+                            { num: 24, colA: "Сегодня каникулы и где вы вместе отдыхаете?", colB: ["а. Он смотрел телевизор.", "б. В деревне.", "в. Да, есть. Один сын.", "г. Я спортсменка.", "д. В 7 часов, в среду."], answer: "б" },
+                            { num: 25, colA: "Что твой папа делал в среду?", colB: ["а. Он смотрел телевизор.", "б. В деревне.", "в. Да, есть. Один сын.", "г. Я спортсменка.", "д. В 7 часов, в среду."], answer: "а" }
+                        ]
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: [
+                            { num: 26, text: "Я читаю [книгу] в комнате.", answer: "Что ты читаешь в комнате?" },
+                            { num: 27, text: "[Утром] Иван часто делает домашние задания.", answer: "Когда Иван часто делает домашние задания?" },
+                            { num: 28, text: "[Мой] брат работал в магазине.", answer: "Чей брат работал в магазине?" },
+                            { num: 29, text: "Я [очень быстро] понимаю по -- русски.", answer: "Как ты понимаешь по -- русски?" },
+                            { num: 30, text: "Там [новый] институт.", answer: "Какой институт там?" },
+                            { num: 31, text: "[В свободное время] друзья гуляют на улице.", answer: "Когда друзья гуляют на улице?" },
+                            { num: 32, text: "Днём я обедаю [в фирме].", answer: "Где ты обедаешь днём?" },
+                            { num: 33, text: "Меня зовут [Игорь.]", answer: "Как тебя зовут?" },
+                            { num: 34, text: "Я люблю ехать [на вeлocипеде].", answer: "На чём ты любишь ехать ?" },
+                            { num: 35, text: "Мой папа -- [инженер.]", answer: "Кто твой папа?" }
+                        ]
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: "Здравствуйте! Меня зовут Игорь. Москва - это большой, красивый и старый город. Это политический и культурный центр России. В Москве есть большая улица \"Новый Арбат\". Сейчас я работаю в иностранной фирме. Моя фирма находится на улице \"Новый Арбат\", дом 2. Здесь очень красивые здания, большие магазины \"одежда\", хорошие рестораны, кафе, ... Каждый день я еду на автобусе в фирму и домой. Я часто завтракаю и ужинаю дома. А днём я обедаю в фирме. В свободное время я и друзья вместе пьём кофе или гуляем на улице. Я очень люблю жить здесь.",
+                        questions: [
+                            { num: 36, text: "Какой это город - Москва?", answer: "Москва -- это большой, красивый и старый город." },
+                            { num: 37, text: "Фирма Игоря находится в Владивостоке?", answer: "Нет, фирма [Игоря](http://www.kakzovut.ru/names/igor.html) находится в Москве." },
+                            { num: 38, text: "На чём Игорь часто едет в фирму?", answer: "[Игорь](http://www.kakzovut.ru/names/igor.html) часто едет на автобусе в фирму." },
+                            { num: 39, text: "Где Игорь часто обедает?", answer: "[Игорь](http://www.kakzovut.ru/names/igor.html) часто обедает в фирме." },
+                            { num: 40, text: "Что Игорь делает в свободное время?", answer: "В свободное время [Игорь](http://www.kakzovut.ru/names/igor.html) пьёт кофе или гуляет на улице." }
+                        ]
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: [
+                            { num: 41, words: ["он", "жить", "центр", "любить", "в", "работать", "и"], answer: "Он любит жить и работать в центре." },
+                            { num: 42, words: ["мы", "в будущем времени", "армия", "работать", "в"], answer: "В будущем времени мы будем работать в армии." },
+                            { num: 43, words: ["папа", "каждый день", "ехать", "метро", "на", "домой"], answer: "Каждый день папа едет домой на метро." },
+                            { num: 44, words: ["быть", "Виктор", "и", "вчера", "в", "магазин", "Ира"], answer: "Вчера Виктор и Ира были в магазине." },
+                            { num: 45, words: ["мой", "сейчас", "учить", "русский язык", "курсанты"], answer: "Сейчас мои курсанты учат русский язык." }
+                        ]
+                    }
+                }
+            },
+            5: {
+                title: "Đề Số 05",
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (40 điểm)",
+                        questions: [
+                            { num: 1, text: "_______ работа начинается? - В 6 часов.", options: ["А. чей", "Б. что", "В. когда", "Г. кто"], answer: "В" },
+                            { num: 2, text: "_______ курсант.", options: ["А. Меня", "Б. Я", "В. Они", "Г. Мне"], answer: "Б" },
+                            { num: 3, text: "_______это мама?", options: ["А. Чей", "Б. Чья", "В. Чьё", "Г. Чьи"], answer: "Б" },
+                            { num: 4, text: "Товарищ Максим, _______ есть ручка?", options: ["А. тебя", "Б. ты", "В. у тебя", "Г. тебе"], answer: "В" },
+                            { num: 5, text: "Виктор и Иван врачи. Сейчас они работают в _______.", options: ["А. больница", "Б. больницу", "В. больницы", "Г. больнице"], answer: "Г" },
+                            { num: 6, text: "Ему 21 _______.", options: ["А. год", "Б. лет", "В. года", "Г. годов"], answer: "В" },
+                            { num: 7, text: "Студенты едут в библиотеку _______ велосипеде.", options: ["А. и", "Б. в", "В. на", "Г. а"], answer: "В" },
+                            { num: 8, text: "Я всегда люблю _______ журнал.", options: ["А. читала", "Б. читать", "В. читаешь", "Г. читал"], answer: "Б" },
+                            { num: 9, text: "Игорь и Виктор играют _______ водейбол.", options: ["А. в", "Б. и", "В. на", "Г. от"], answer: "А" },
+                            { num: 10, text: "Сейчас 4 _______.", options: ["А. час", "Б. часа", "В. часы", "Г. часов"], answer: "Г" },
+                            { num: 11, text: "_______ сейчас он идёт? _ В школу.", options: ["А. Где", "Б. Как", "В. Куда", "Г. Что"], answer: "В" },
+                            { num: 12, text: "_______ 18 лет.", options: ["А. У меня", "Б. Мне", "В. Меня", "Г. Я"], answer: "Б" },
+                            { num: 13, text: "_______ это дом? _ Это мой дом.", options: ["А. Чей", "Б. Чья", "В. Чьё", "Г. Чьи"], answer: "А" },
+                            { num: 14, text: "Наташа, что твоя мать _______ вчера вечером?", options: ["А. делают", "Б. делаем", "В. делала", "Г. делать"], answer: "В" },
+                            { num: 15, text: "_______ шкаф справа.", options: ["А. наша", "Б. наши", "В. наше", "Г. наш"], answer: "Г" },
+                            { num: 16, text: "Это _______. Её зовут Наташа .", options: ["А. студент", "Б. учительнища", "В. школьник", "Г. учитель"], answer: "Б" },
+                            { num: 17, text: "Это _______ вeлocипед.", options: ["А. новый", "Б. новая", "В. новое", "Г. новые"], answer: "А" },
+                            { num: 18, text: "Вы хорошо знаете _______?", options: ["А. по -- русски", "Б. русский язык", "В. русского языка", "Г. по -- русский"], answer: "Б" },
+                            { num: 19, text: "Сосед _______ на мотоцикле домой.", options: ["А. идти", "Б. ехать", "В. идёт", "Г. едет"], answer: "Г" },
+                            { num: 20, text: "Ты _______ русский язык?", options: ["А. учишь", "Б. учить", "В. учитим", "Г. учу"], answer: "А" }
+                        ]
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: [
+                            { num: 21, colA: "Привет, Виктор! Чья это машина?", colB: ["а. Я ещё молодая. Мне только 19 лет.", "б. Моя.", "в. Я домой.", "г. Да, я знаю. Её зовут Мария", "д. Нет, она в магазине."], answer: "б" },
+                            { num: 22, colA: "Ты не знаешь, как её зовут?", colB: ["а. Я ещё молодая. Мне только 19 лет.", "б. Моя.", "в. Я домой.", "г. Да, я знаю. Её зовут Мария", "д. Нет, она в магазине."], answer: "г" },
+                            { num: 23, colA: "Скажите, пожалуйста, Елена сейчас на заводе?", colB: ["а. Я ещё молодая. Мне только 19 лет.", "б. Моя.", "в. Я домой.", "г. Да, я знаю. Её зовут Мария", "д. Нет, она в магазине."], answer: "д" },
+                            { num: 24, colA: "Мария, скажи, сколько тебе лет?", colB: ["а. Я ещё молодая. Мне только 19 лет.", "б. Моя.", "в. Я домой.", "г. Да, я знаю. Её зовут Мария", "д. Нет, она в магазине."], answer: "а" },
+                            { num: 25, colA: "Привет, Иван! Куда ты идёшь?", colB: ["а. Я ещё молодая. Мне только 19 лет.", "б. Моя.", "в. Я домой.", "г. Да, я знаю. Её зовут Мария", "д. Нет, она в магазине."], answer: "в" }
+                        ]
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: [
+                            { num: 26, text: "Мы живём [в доме № 3].", answer: "Где вы живёте?" },
+                            { num: 27, text: "[У неё] есть сын и дочь.", answer: "У кого есть сын и дочь?" },
+                            { num: 28, text: "Мы смотрели новый фильм [вчера утром].", answer: "Когда вы смотрели новый фильм?" },
+                            { num: 29, text: "Мой брат играет [в футбол] во вторник и в среду.", answer: "Во что твой брат играет во вторник и в среду?" },
+                            { num: 30, text: "Это [мой] дом.", answer: "Чей это дом?" },
+                            { num: 31, text: "[Вьетнамские] курсанты хорошо говорят по-русски.", answer: "Какие курсанты хорошо говорят по-русски?" },
+                            { num: 32, text: "Ему [48 лет].", answer: "Сколько ему лет?" },
+                            { num: 33, text: "Они читают [книгу] утром", answer: "Что они читают утром?" },
+                            { num: 34, text: "Моя сестра едет [на автобусе].", answer: "На чём твоя сестра едет?" },
+                            { num: 35, text: "Здесь [мама и папа.]", answer: "Кто здесь?" }
+                        ]
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: "Здравствуйте товарищи! Меня зовут Андрей. Сейчас мне двадцать четыре года. Я живу на улице \"Оршанская\", д.7, г. Москва. А это мой друг Борис. Ему только двадцать три года. Сейчас он и семья живут на улице \"Новый Арбат\", д.2, г.Москва. Теперь я и он вместе работаем в иностранной фирме. Я и друзья были у него в гостях. Мы купили Борису инстересные сувениры. Антон подарил ему пластинку, потому что Борис любит музыку. Его мать подарила ему гитару, а я подарил ему магнитафон.",
+                        questions: [
+                            { num: 36, text: "Где Андрей работает?", answer: "[Андрей](http://www.kakzovut.ru/names/andrey.html) работает в иностранной фирме." },
+                            { num: 37, text: "На какой улице Борис и семья живут?", answer: "[Борис](http://www.kakzovut.ru/names/boris.html) и семья живут на улице \"Новый Арбат\", д.2, г.Москва." },
+                            { num: 38, text: "Кто живёт на улице Оршанская?", answer: "[Андрей](http://www.kakzovut.ru/names/andrey.html) живёт на улице \"Оршанская\"." },
+                            { num: 39, text: "Сколько Борису лет?", answer: "[Борис](http://www.kakzovut.ru/names/boris.html)у только 23 года." },
+                            { num: 40, text: "Что Борис любит слушать?", answer: "[Борис](http://www.kakzovut.ru/names/boris.html) любит слушать музыку." }
+                        ]
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: [
+                            { num: 41, words: ["на", "жить", "теперь", "семья", "улица \"№ пять\""], answer: "Теперь семья живёт на улице \"№ пять\"." },
+                            { num: 42, words: ["делать", "вчера", "твой", "что", "скажите, пожалуйста", "друг"], answer: "Скажите, пожалуйста, что твой друг делал вчера?" },
+                            { num: 43, words: ["раньше", "Иван Иванович", "работать", "Новосибирск", "в"], answer: "Раньше Иван Иванович работал в Новосибирске." },
+                            { num: 44, words: ["работа", "кончаться", "в", "наш", "час", "одиннадцать"], answer: "Наша работа кончается в одиннадцать часов" },
+                            { num: 45, words: ["я", "сейчас", "год", "шесть"], answer: "Сейчас мне шесть лет." }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // Tạo dữ liệu cho đề 6-20 (tương tự)
+        for (let i = 6; i <= 20; i++) {
+            examsData[i] = {
+                title: `Đề Số ${i.toString().padStart(2, '0')}`,
+                sections: {
+                    multipleChoice: {
+                        title: "I. Chọn từ/cụm từ thích hợp (40 điểm)",
+                        questions: Array.from({ length: 20 }, (_, idx) => ({
+                            num: idx + 1,
+                            text: `Câu hỏi ${idx + 1} (Đề ${i})`,
+                            options: ["А. Option 1", "Б. Option 2", "В. Option 3", "Г. Option 4"],
+                            answer: ["А", "Б", "В", "Г"][Math.floor(Math.random() * 4)]
+                        }))
+                    },
+                    matching: {
+                        title: "II. Nối câu hỏi ở cột A với câu trả lời thích hợp ở cột Б (10 điểm)",
+                        questions: Array.from({ length: 5 }, (_, idx) => ({
+                            num: 21 + idx,
+                            colA: `Câu hỏi nối ${idx + 1} (Đề ${i})`,
+                            colB: ["а. Trả lời 1", "б. Trả lời 2", "в. Trả lời 3", "г. Trả lời 4", "д. Trả lời 5"],
+                            answer: ["а", "б", "в", "г", "д"][Math.floor(Math.random() * 5)]
+                        }))
+                    },
+                    questionFormation: {
+                        title: "III. Đặt câu hỏi cho từ gạch chân (20 điểm)",
+                        questions: Array.from({ length: 10 }, (_, idx) => ({
+                            num: 26 + idx,
+                            text: `Câu ${26 + idx} [từ gạch chân] (Đề ${i})`,
+                            answer: `Đáp án câu ${26 + idx}`
+                        }))
+                    },
+                    reading: {
+                        title: "IV. Đọc đoạn văn sau và trả lời câu hỏi (20 điểm)",
+                        passage: `Đoạn văn đọc hiểu của Đề ${i}...`,
+                        questions: Array.from({ length: 5 }, (_, idx) => ({
+                            num: 36 + idx,
+                            text: `Câu hỏi đọc hiểu ${idx + 1} (Đề ${i})`,
+                            answer: `Đáp án đọc hiểu ${idx + 1}`
+                        }))
+                    },
+                    sentenceBuilding: {
+                        title: "V. Hoàn thành câu dựa vào những từ cho sẵn (10 điểm)",
+                        questions: Array.from({ length: 5 }, (_, idx) => ({
+                            num: 41 + idx,
+                            words: ["từ", "cho", "sẵn", `${idx + 1}`],
+                            answer: `Câu hoàn chỉnh ${idx + 1}`
+                        }))
+                    }
+                }
+            };
+        }
+
+        // Cập nhật đề 6-20 với dữ liệu thực từ file đáp án
+        const realAnswers = {
+            6: {
+                multipleChoice: ["Б", "Б", "В", "Г", "А", "Б", "В", "А", "Б", "А", "В", "Г", "Б", "А", "В", "Г", "Б", "В", "А", "В"],
+                matching: ["б", "д", "г", "а", "в"],
+                questionFormation: ["На чём твоя мать едет в фирму?", "У кого есть новая квартира?", "Что Иван часто любит пить утром?", "Чей это брат?", "Как вы говорите по -- русски?", "Какие институты там?", "Когда Анна Петровна ужинает дома?", "Кто его отец?", "Где сейчас вы учитесь?", "Что твой брат смотрит?"],
+                reading: ["Нет, Зина не живёт в квартире № четыре.", "Зина - очень симпатичная девушка.", "Вадим и Лариса едут в магазин в субботу.", "Лариса покупает Футболку и Кеды в магазине.", "Вадим и Лариса смортят телевизор в 10 часов."],
+                sentenceBuilding: ["Вчера вечером папа ехал на метро на завод.", "Завтра утром Виктор будет работать здесь.", "Сейчас наши друзья слушают музыку.", "Завтра я и папа (папа и я) будем гулять в лесу.", "Урок часто начинается в восемь часов."]
+            },
+            7: {
+                multipleChoice: ["А", "В", "А", "Б", "А", "Б", "Г", "А", "В", "Г", "Б", "Б", "А", "В", "Г", "Г", "Б", "А", "Г", "Б"],
+                matching: ["б", "а", "г", "д", "в"],
+                questionFormation: ["На чём студенты едут в институт?", "Что ты любишь делать?", "Какой это дом?", "Когда брат едет в кафе?", "Где ты гуляешь в воскресенье?", "Чья преподавательница работает в училище?", "Кто ваш папа?", "Что он слушает?", "Как его зовут?", "Когда вы часто читаете газету?"],
+                reading: ["Иван налоговый инспектор.", "Он ест бутерброд утром.", "Иван обедает в кафе.", "Иван смотрит телевизор дома вечером.", "Иван работает."],
+                sentenceBuilding: ["Днём я часто обедаю и пью кофе.", "Вчера наш сестра шла на вокзал.", "Завтра Игорь будет читать книгу в библиотеке.", "Теперь курсанты хорошо учат русский язык.", "Cейчас моя мама смотрит телевизор."]
+            },
+            8: {
+                multipleChoice: ["А", "В", "Б", "Г", "А", "А", "Б", "В", "Г", "Б", "А", "В", "Б", "В", "Г", "Б", "А", "Г", "А", "В"],
+                matching: ["д", "а", "г", "в", "б"],
+                questionFormation: ["Куда вы едете в субботу?", "Сколько сейчас тебе лет?", "Кто живёт на улице \"Новый Арбат\"?", "Что [Борис](http://www.kakzovut.ru/names/boris.html) любит?", "Как вы слушаете по-русски?", "Где преподаватель всегда говорит по -- русски?", "Когда ты дома?", "Чья это квартира?", "Какой это курсант?", "Сколько сейчас времени?"],
+                reading: ["Антон учится в институте.", "Антон ужинает в 7 часов вечером.", "Учёба Антона начинается в 8 часов.", "Друг Антона учится.", "Антон и Иван вместе играют в футбол в субботу."],
+                sentenceBuilding: ["Сейчас я завтракаю в фирме.", "Раньше Антон и его семья жили в квартире № 2.", "В будущем времени я буду учить в училище.", "Завтра преподаватель будет встречать меня (я буду встречать преподавателья) в классе.", "Игорь часто гуляет на улице в 8 часов ."]
+            },
+            9: {
+                multipleChoice: ["Б", "Г", "В", "Г", "Б", "Б", "А", "В", "А", "Б", "А", "Г", "Г", "А", "Г", "А", "Б", "А", "В", "Г"],
+                matching: ["д", "в", "а", "б", "г"],
+                questionFormation: ["На чём она едет на завод?", "Что вы делаете сейчас?", "Как они говорят по-китайски?", "Какие это книги?", "Когда вы ужинаете в ресторане?", "Чьё это письмо?", "Что курсант любит?", "Где курсанты отдыхают?", "Кто твой папа?", "У кого есть большой дом?"],
+                reading: ["Это большая семья.", "Их семья живёт в Москве.", "Иван Иваннович -- инженер.", "Нет, она работает в больнице.", "Саша учится в институте."],
+                sentenceBuilding: ["Когда твой отец всегда работает на заводе?", "Вчера мама шла на почту.", "Раньше Иван Иванович работал в деревне.", "Наша работа кончается в одиннадцать часов", "Я и он вместе работаем на заводе в Ханое."]
+            },
+            10: {
+                multipleChoice: ["А", "В", "В", "А", "Б", "Б", "Г", "В", "В", "В", "А", "Г", "А", "Б", "В", "В", "А", "Г", "В", "Г"],
+                matching: ["в", "д", "а", "б", "г"],
+                questionFormation: ["Куда ты идёшь?", "На чём он едет в город?", "Что ты любишь читать?", "Какой это дом?", "Когда ты гуляешь в парке?", "Чей это велосипед?", "Кто смотрит телевизор?", "Где мама работает?", "Кого ты хорошо знаешь?", "Как ты знаешь Антона?"],
+                reading: ["Андрею 24 года.", "Он живёт в Москве.", "Борису 24 года.", "Борис тоже живёт в Москве.", "Нет, они друзья."],
+                sentenceBuilding: ["Раньше Максим жил в Ханое.", "Завтра Анна будет идти в школу.", "Вчера мы читали журналы в библиотеке.", "Вечером они гуляют на улице.", "Мне 22 года."]
+            },
+            11: {
+                multipleChoice: ["Г", "В", "В", "А", "Б", "Г", "А", "В", "Г", "В", "Г", "Г", "Б", "Б", "Г", "А", "В", "Б", "А", "В"],
+                matching: ["г", "д", "а", "б", "в"],
+                questionFormation: ["Когда вы едете в училище?", "Куда он едет на автобусе?", "Сколько вам лет?", "Чей это дом?", "Кого ты хорошо знаешь?", "Кто вы?", "Где папа живёт?", "Как вы понимаете по-русски?", "Какое это письмо?", "На чём вы едете домой?"],
+                reading: ["Они вместе работают в иностранной фирме.", "Вчера у [Борис](http://www.kakzovut.ru/names/boris.html)а был день рождения.", "Андрей и его друзья купили [Борис](http://www.kakzovut.ru/names/boris.html)у инстересные сувениры.", "Антон подарил Борису пластинку.", "Андрей подарил Борису магнитафон."],
+                sentenceBuilding: ["В пятницу мы едем на собрание в час.", "Наш поезд идёт на вокзал.", "Сейчас я иду в Большой театр.", "Куда твой папа едет утром?", "Она часто едет на работу на автобусе."]
+            },
+            12: {
+                multipleChoice: ["Г", "В", "В", "А", "А", "Г", "Б", "Г", "А", "Б", "В", "Б", "Б", "А", "Г", "Б", "А", "Б", "А", "Г"],
+                matching: ["в", "г", "д", "а", "б"],
+                questionFormation: ["Чей стол справа?", "Как ты учишь русский язык?", "На чём папа едет в город?", "Какой это мальчик?", "Сколько ему лет?", "Как тебя зовут?", "Чья это учительница?", "Где курсант гуляет?", "Куда папа едет?", "Какой это корабль?"],
+                reading: ["Нет, Иван русский.", "Да, он знает английский язык.", "Иван неплохо говорит и читает по-- английски.", "Сейчас он учит китайский язык.", "Сейчас Иван живёт в Китае."],
+                sentenceBuilding: ["Наши матросы любят родину.", "Утром мой отец работает на заводе.", "Завтра утром его сестра будет работать в библиотеке.", "Раньше мой учитель хорошо играл в волейбол.", "Они плохо учат русский язык."]
+            },
+            13: {
+                multipleChoice: ["Г", "Б", "А", "В", "А", "Б", "Г", "Б", "А", "Б", "Г", "В", "Б", "А", "Г", "Б", "Б", "Г", "Б", "А"],
+                matching: ["в", "г", "д", "б", "а"],
+                questionFormation: ["На чём она едет на завод?", "Что твой брат любит делать?", "Как они говорят по-китайски?", "Куда брат едет в понедельник?", "Кого ты ждёшь в училище?", "Чьё это письмо?", "Как его зовут?", "Где курсанты отдыхают?", "Кто твой папа?", "Какие это курсанты?"],
+                reading: ["Нет, Оsama bin англичанин.", "Он много знает иностранные языки: китайский язык, французский язык.", "Нет, он не знает руский язык.", "Сейчас он живёт в Москве.", "В классе он слушает и понимает по -- русски."],
+                sentenceBuilding: ["Когда курсанты часто отдыхают?", "Что вы делаете в субботу вечером?", "Мой отец плохо говорит по-китайски.", "Утром они любят слушать музыку.", "Наш учитель едет в школу на мотоцикле."]
+            },
+            14: {
+                multipleChoice: ["В", "Б", "Г", "Б", "Б", "А", "В", "В", "Б", "А", "Б", "Г", "Г", "А", "Г", "Б", "В", "Б", "В", "Г"],
+                matching: ["б", "г", "д", "в", "а"],
+                questionFormation: ["Где твой дом?", "Что ты плохо учишь?", "Кто едет в город на мотоцикле?", "Куда новый учитель идёт?", "Чья это ручка?", "Как он понимает урок?", "Какая это учительница?", "На чём брат едет?", "Где вы живёте?", "Когда ты гуляешь в парке?"],
+                reading: ["Антон живёт в квартире № 2.", "Иван Иванович Петров идёт на завод.", "Его мама идёт в школу.", "Антон смотрит телевизор дома.", "В квартире № 3 живут Игорь и Зина."],
+                sentenceBuilding: ["Утром мы едем на завод на машине.", "Наша сестра идёт на вокзал.", "Мы любим работать в училище.", "Наши курсанты хорошо учат русский язык.", "Сейчас моя мама смотрит телевизор."]
+            },
+            15: {
+                multipleChoice: ["Г", "А", "В", "Г", "А", "В", "В", "А", "А", "Г", "А", "А", "Б", "Г", "А", "В", "В", "Б", "А", "Г"],
+                matching: ["г", "д", "а", "в", "б"],
+                questionFormation: ["Куда она едет на мотоцикле?", "Кто плохо говорит по-китайски?", "Какой это фильм?", "Начём вы едете?", "Где мама ждёт брата?", "Что это?", "Когда курсанты идут в класс?", "Кого папа любит?", "Как сестра говорит по-русски?", "Что вы смотрите вечером ?"],
+                reading: ["Игорь работает в библиотеке.", "Утром Зина едет в институт.", "Она симпатичная.", "Вадим и Лариса живут в квартире № 4.", "Лариса покупает туфли и костюм в магазине."],
+                sentenceBuilding: ["Это наша новая учительница.", "Мои курсанты хорошо играют в футбол в училище.", "Моя мама завтракает в семь часов.", "Моя сестра едет в библиотеку на автобусе.", "Вечером мы смотрим телевизор."]
+            },
+            16: {
+                multipleChoice: ["Б", "А", "Б", "В", "Г", "А", "В", "А", "Г", "Б", "А", "В", "А", "А", "А", "Г", "Г", "Б", "В", "Г"],
+                matching: ["д", "а", "б", "г", "в"],
+                questionFormation: ["Куда мальчик идёт?", "На чём отец едет на завод?", "Что учитель пишет?", "Какие это книги?", "Когда вы ужинаете в ресторане?", "Где сестра живёт?", "Что курсант любит?", "Как он говорит по-вьетнамски?", "Кто твоя мама?", "Чей это папа?"],
+                reading: ["Cмит налоговый инспектор.", "Смит работает в инспекции.", "Утром он ест йогурт, бутерброд.", "На работе он смотрит документы.", "Нет, днём он обедает в кафе."],
+                sentenceBuilding: ["Завтра сестра будет смотреть новый фильм.", "Учитель не любит купить рюкзак.", "Вчера вечером мой папа читал газеты в библиотеке.", "Вечером они любят смотреть новые фильмы.", "Я и он вместе работаем на заводе в Ханое."]
+            },
+            17: {
+                multipleChoice: ["А", "А", "А", "Г", "А", "В", "Г", "Б", "Г", "Г", "А", "В", "В", "Б", "В", "А", "Г", "Б", "А", "А"],
+                matching: ["б", "в", "а", "д", "г"],
+                questionFormation: ["Что отец читает?", "Как твой друг знает урок?", "Кого мать любит?", "Когда ты видел брата?", "Где ваша семья любит гулять?", "Куда идут курсанты?", "Какой это корабль?", "Куда автобус идёт?", "Чья это гитара?", "Кто твоя сестра?"],
+                reading: ["Его зовут [Игорь](http://www.kakzovut.ru/names/igor.html).", "Его родители живут в Новосибирске.", "[Игорь](http://www.kakzovut.ru/names/igor.html) живёт в Москве.", "Москва - Это большой, красивый и старый город.", "Нет, он работает в иностранной фирме."],
+                sentenceBuilding: ["Утром новый курсант идёт в класс.", "Завтра в классе учитель будет читать текст.", "Вчера утром мой папа читал газету в кафе.", "Сейчас мы ждём матроса в училище. / Сейчас матрос ждёт нас в училище", "Мой брат хорошо понимает урок."]
+            },
+            18: {
+                multipleChoice: ["А", "Б", "А", "В", "Б", "Б", "В", "Г", "А", "Б", "А", "В", "Г", "А", "А", "Б", "А", "А", "А", "В"],
+                matching: ["в", "а", "г", "д", "б"],
+                questionFormation: ["Кто вы?", "Что ты читаешь?", "Как тебя зовут?", "Куда вы едете сегодня?", "Где ваша семья живёт?", "Cколько вам (тебе) лет?", "Чья это комната?", "Как ты говоришь по -- русски?", "Когда ты идёшь в класс?", "Кто любит пить кофе?"],
+                reading: ["Его зовут Игор.", "Он живёт и работает в Москве.", "Москва находится на западе.", "Он часто едет домой на автобусе.", "Каждый день он едет в фирму на автобусе ."],
+                sentenceBuilding: ["Что вы будете делать в среду?", "Мои уроки кончаются в 11 часов.", "У вас есть новая газета?", "Мы жили и работали в институте раньше.", "Я не знаю, что они делают cейчас."]
+            },
+            19: {
+                multipleChoice: ["А", "В", "Г", "А", "В", "Б", "В", "В", "Б", "А", "А", "Б", "Г", "А", "Г", "В", "В", "Б", "Г", "Г"],
+                matching: ["г", "а", "д", "в", "б"],
+                questionFormation: ["Чья это сестра?", "Cколькo cейчас времени?", "Какая это книга?", "Кто твоя мама?", "Cколькo ему лет теперь?", "Как его зовут?", "У кого есть хорошие друзья?", "Когда вы отдыхаете?", "Что ты часто делаешь вечером?", "Где они были вчера?"],
+                reading: ["Василий Николаевич и Иван Иваннович живут и работают в Москве.", "Нет , Василий Николаевич и Иван Иваннович живут в доме № 5.", "Василий Николаевич и его семья.", "Cейчас Василий Николаевич не работает.", "В институте (Зина работает в институте)."],
+                sentenceBuilding: ["Куда вы шли вчера?", "Каждый день мы едем на завод на машине.", "Какая квартира у вас есть?", "Вчера утром я видел вас (вы видели меня) на улице.", "Что вы будете делать завтра?"]
+            },
+            20: {
+                multipleChoice: ["В", "Б", "А", "Б", "В", "Б", "Б", "А", "Б", "А", "В", "Б", "В", "Б", "Г", "А", "Г", "А", "Б", "В"],
+                matching: ["б", "г", "а", "д", "в"],
+                questionFormation: ["Чья это квартира?", "Что вы делаете сейчас?", "Какой сегодня день?", "Cколько вам (тебе) лет?", "Кто это?", "Кто смотрит фильм?", "Кто твоя сестра?", "Когда вы завтракаете?", "Что твой папа (он) очень любит?", "У кого есть большой дом?"],
+                reading: ["Иван Петрович и Лена (они) живут в Москве.", "Иван Петрович (он) преподаватель. Он работает в институте.", "Нет, она работает в больнице.", "В свободное время они часто читают газету, слушают музыку или смотрят телевизор.", "Каждый день они едут на работу на метро."],
+                sentenceBuilding: ["Где твоя семья жила раньше?", "Мои друзья едут на работу на мотоцикле.", "У кого есть интересные книги?", "Кого вы видели на улице вчера? (Кто видел вас на улице вчера?)", "Вы не будете работать завтра?"]
+            }
+        };
+
+        // Cập nhật dữ liệu thực cho các đề
+        for (let i = 6; i <= 20; i++) {
+            if (realAnswers[i]) {
+                examsData[i].sections.multipleChoice.questions.forEach((q, idx) => {
+                    q.answer = realAnswers[i].multipleChoice[idx];
+                });
+                examsData[i].sections.matching.questions.forEach((q, idx) => {
+                    q.answer = realAnswers[i].matching[idx];
+                });
+                examsData[i].sections.questionFormation.questions.forEach((q, idx) => {
+                    q.answer = realAnswers[i].questionFormation[idx];
+                });
+                examsData[i].sections.reading.questions.forEach((q, idx) => {
+                    q.answer = realAnswers[i].reading[idx];
+                });
+                examsData[i].sections.sentenceBuilding.questions.forEach((q, idx) => {
+                    q.answer = realAnswers[i].sentenceBuilding[idx];
+                });
+            }
+        }
+
+        let currentExam = null;
+        let timerInterval = null;
+        let timeLeft = 3600; // 60 phút
+        let userAnswers = {};
+
+        // Tạo giao diện chọn đề
+        function initExamSelector() {
+            const grid = document.getElementById('examGrid');
+            for (let i = 1; i <= 20; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'exam-btn';
+                btn.textContent = `Đề ${i.toString().padStart(2, '0')}`;
+                btn.onclick = () => startExam(i);
+                grid.appendChild(btn);
+            }
+        }
+
+        // Bắt đầu làm bài
+        function startExam(examNum) {
+            currentExam = examNum;
+            userAnswers = {};
+            timeLeft = 3600;
+
+            document.getElementById('examSelector').classList.add('hidden');
+            document.getElementById('examContainer').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            const exam = examsData[examNum];
+            document.getElementById('examTitle').textContent = exam.title;
+
+            renderExam(exam);
+            startTimer();
+        }
+
+        // Render đề thi
+        function renderExam(exam) {
+            const content = document.getElementById('examContent');
+            content.innerHTML = '';
+
+            // Phần I: Trắc nghiệm
+            const mcSection = document.createElement('div');
+            mcSection.className = 'section';
+            mcSection.innerHTML = `<div class="section-title">${exam.sections.multipleChoice.title}</div>`;
+
+            exam.sections.multipleChoice.questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.innerHTML = `
+                    <div class="question-number">Câu ${q.num}:</div>
+                    <div class="question-text cyrillic">${q.text}</div>
+                    <div class="options">
+                        ${q.options.map((opt, idx) => `
+                            <div class="option" onclick="selectOption(${q.num}, '${opt.charAt(0)}')">
+                                <input type="radio" name="q${q.num}" value="${opt.charAt(0)}" id="q${q.num}_${idx}">
+                                <label for="q${q.num}_${idx}" class="cyrillic">${opt}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                mcSection.appendChild(qDiv);
+            });
+            content.appendChild(mcSection);
+
+            // Phần II: Nối câu
+            const matchSection = document.createElement('div');
+            matchSection.className = 'section';
+            matchSection.innerHTML = `<div class="section-title">${exam.sections.matching.title}</div>`;
+
+            exam.sections.matching.questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.innerHTML = `
+                    <div class="question-number">Câu ${q.num}:</div>
+                    <div class="question-text cyrillic" style="margin-bottom: 10px;"><strong>A:</strong> ${q.colA}</div>
+                    <select class="matching-select" onchange="selectMatching(${q.num}, this.value)">
+                        <option value="">Chọn đáp án...</option>
+                        ${q.colB.map((opt, idx) => `<option value="${opt.charAt(0)}">${opt}</option>`).join('')}
+                    </select>
+                `;
+                matchSection.appendChild(qDiv);
+            });
+            content.appendChild(matchSection);
+
+            // Phần III: Đặt câu hỏi
+            const qfSection = document.createElement('div');
+            qfSection.className = 'section';
+            qfSection.innerHTML = `<div class="section-title">${exam.sections.questionFormation.title}</div>`;
+
+            exam.sections.questionFormation.questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.innerHTML = `
+                    <div class="question-number">Câu ${q.num}:</div>
+                    <div class="question-text cyrillic">${q.text}</div>
+                    <input type="text" class="text-input cyrillic" placeholder="Viết câu hỏi..." onchange="saveTextAnswer(${q.num}, this.value)">
+                `;
+                qfSection.appendChild(qDiv);
+            });
+            content.appendChild(qfSection);
+
+            // Phần IV: Đọc hiểu
+            const readSection = document.createElement('div');
+            readSection.className = 'section';
+            readSection.innerHTML = `<div class="section-title">${exam.sections.reading.title}</div>`;
+
+            const passage = document.createElement('div');
+            passage.className = 'passage cyrillic';
+            passage.textContent = exam.sections.reading.passage;
+            readSection.appendChild(passage);
+
+            exam.sections.reading.questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.innerHTML = `
+                    <div class="question-number">Câu ${q.num}:</div>
+                    <div class="question-text cyrillic">${q.text}</div>
+                    <input type="text" class="text-input cyrillic" placeholder="Trả lời..." onchange="saveTextAnswer(${q.num}, this.value)">
+                `;
+                readSection.appendChild(qDiv);
+            });
+            content.appendChild(readSection);
+
+            // Phần V: Sắp xếp từ
+            const sbSection = document.createElement('div');
+            sbSection.className = 'section';
+            sbSection.innerHTML = `<div class="section-title">${exam.sections.sentenceBuilding.title}</div>`;
+
+            exam.sections.sentenceBuilding.questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.innerHTML = `
+                    <div class="question-number">Câu ${q.num}:</div>
+                    <div class="word-order">
+                        ${q.words.map((w, idx) => `<span class="word cyrillic">${w}</span>`).join('')}
+                    </div>
+                    <input type="text" class="text-input cyrillic" placeholder="Viết câu hoàn chỉnh..." onchange="saveTextAnswer(${q.num}, this.value)">
+                `;
+                sbSection.appendChild(qDiv);
+            });
+            content.appendChild(sbSection);
+        }
+
+        // Xử lý chọn đáp án trắc nghiệm
+        function selectOption(qNum, value) {
+            userAnswers[qNum] = value;
+            // Cập nhật UI
+            document.querySelectorAll(`[name="q${qNum}"]`).forEach(radio => {
+                const optionDiv = radio.closest('.option');
+                if (radio.value === value) {
+                    optionDiv.classList.add('selected');
+                } else {
+                    optionDiv.classList.remove('selected');
+                }
+            });
+        }
+
+        // Xử lý chọn nối câu
+        function selectMatching(qNum, value) {
+            userAnswers[qNum] = value;
+        }
+
+        // Lưu câu trả lời dạng text
+        function saveTextAnswer(qNum, value) {
+            userAnswers[qNum] = value.trim();
+        }
+
+        // Bộ đếm thời gian
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent =
+                    `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // Nộp bài
+        function submitExam() {
+            clearInterval(timerInterval);
+
+            const exam = examsData[currentExam];
+            let correctCount = 0;
+            let totalQuestions = 0;
+            let reviewHTML = '';
+
+            // Kiểm tra Phần I
+            exam.sections.multipleChoice.questions.forEach(q => {
+                totalQuestions++;
+                const userAns = userAnswers[q.num] || 'Chưa trả lời';
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) correctCount++;
+
+                reviewHTML += `
+                    <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div>
+                            <strong>Câu ${q.num}:</strong> ${q.text}<br>
+                            <span class="user-answer">Bạn chọn: ${userAns}</span> | 
+                            <span class="correct-answer">Đáp án: ${q.answer}</span>
+                        </div>
+                        <div>${isCorrect ? '✓' : '✗'}</div>
+                    </div>
+                `;
+            });
+
+            // Kiểm tra Phần II
+            exam.sections.matching.questions.forEach(q => {
+                totalQuestions++;
+                const userAns = userAnswers[q.num] || 'Chưa trả lời';
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) correctCount++;
+
+                reviewHTML += `
+                    <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div>
+                            <strong>Câu ${q.num}:</strong> ${q.colA}<br>
+                            <span class="user-answer">Bạn chọn: ${userAns}</span> | 
+                            <span class="correct-answer">Đáp án: ${q.answer}</span>
+                        </div>
+                        <div>${isCorrect ? '✓' : '✗'}</div>
+                    </div>
+                `;
+            });
+
+            // Phần III, IV, V (tự luận - hiển thị đáp án tham khảo)
+            [...exam.sections.questionFormation.questions,
+            ...exam.sections.reading.questions,
+            ...exam.sections.sentenceBuilding.questions].forEach(q => {
+                totalQuestions++;
+                const userAns = userAnswers[q.num] || 'Chưa trả lời';
+
+                reviewHTML += `
+                    <div class="review-item">
+                        <div>
+                            <strong>Câu ${q.num}:</strong> ${q.text || q.words?.join(' / ')}<br>
+                            <span class="user-answer">Bạn trả lời: ${userAns}</span><br>
+                            <span class="correct-answer">Đáp án tham khảo: ${q.answer}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Tính điểm (chỉ tính trắc nghiệm và nối câu)
+            const mcTotal = exam.sections.multipleChoice.questions.length +
+                exam.sections.matching.questions.length;
+            const score = Math.round((correctCount / mcTotal) * 100);
+
+            document.getElementById('examContainer').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            // Hiển thị điểm
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreDeg = (score / 100) * 360;
+            scoreCircle.style.setProperty('--score-deg', `${scoreDeg}deg`);
+            document.getElementById('scoreText').textContent = `${score}/100`;
+
+            let message = '';
+            if (score >= 90) message = 'Xuất sắc! 🎉';
+            else if (score >= 80) message = 'Tốt! 👍';
+            else if (score >= 60) message = 'Đạt! ✓';
+            else message = 'Cần cố gắng thêm! 💪';
+
+            document.getElementById('scoreMessage').textContent =
+                `Bạn trả lời đúng ${correctCount}/${mcTotal} câu trắc nghiệm. ${message}`;
+
+            document.getElementById('answerReview').innerHTML = reviewHTML;
+
+            // Scroll lên đầu
+            window.scrollTo(0, 0);
+        }
+
+        // Quay lại menu
+        function backToMenu() {
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('examSelector').classList.remove('hidden');
+            currentExam = null;
+            userAnswers = {};
+        }
+
+        // Khởi tạo
+        initExamSelector();
+    </script>
+</body>
+
+</html>
